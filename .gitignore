@@ -1,0 +1,19 @@
+# 忽略 IAR 编译输出和本地调试配置
+project/iar/Debug_*/
+project/iar/Release_*/
+project/iar/project_config/settings/
+
+# 忽略 VS Code 的本地绝对路径配置
+.vscode/settings.json
+
+# 补充 IAR 深度目录屏蔽规则
+project/iar/project_config/Debug_*/
+project/iar/project_config/Release_*/
+project/iar/settings/
+
+# 屏蔽全局范围的 IAR 本地配置后缀
+*.ewt
+*.wsdt
+*.out
+*.sim
+*.hex
