@@ -1116,40 +1116,52 @@
     <group>
         <name>code</name>
         <file>
-            <name>$PROJ_DIR$\..\..\code\flight_control.c</name>
+            <name>$PROJ_DIR$\..\..\code\button.c</name>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\..\code\flight_control.h</name>
+            <name>$PROJ_DIR$\..\..\code\button.h</name>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\..\code\imu_process.c</name>
+            <name>$PROJ_DIR$\..\..\code\control.c</name>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\..\code\imu_process.h</name>
+            <name>$PROJ_DIR$\..\..\code\control.h</name>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\..\code\lora_receiver.c</name>
+            <name>$PROJ_DIR$\..\..\code\data_link.c</name>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\..\code\lora_receiver.h</name>
+            <name>$PROJ_DIR$\..\..\code\data_link.h</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\code\encoder.c</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\code\encoder.h</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\code\IMU_jiesuan.c</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\code\IMU_jiesuan.h</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\code\motor.c</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\code\motor.h</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\code\my_bsp.c</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\code\my_bsp.h</name>
         </file>
         <file>
             <name>$PROJ_DIR$\..\..\code\pid.c</name>
         </file>
         <file>
             <name>$PROJ_DIR$\..\..\code\pid.h</name>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\..\code\small_driver_uart_control.c</name>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\..\code\small_driver_uart_control.h</name>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\..\code\uav_debug.c</name>
-        </file>
-        <file>
-            <name>$PROJ_DIR$\..\..\code\uav_debug.h</name>
         </file>
         <file>
             <name>$PROJ_DIR$\..\..\code\本文件夹作用.txt</name>
