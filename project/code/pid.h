@@ -1,34 +1,70 @@
-/*********************************************************************************************************************
-* 文件名称          pid
-* 功能说明          PID 控制器模块
-* 移植自           WHEELTEC F570 飞控
-********************************************************************************************************************/
+/*
+ * pid.h
+ *
+ * CYT4BB7 port - Car motor speed & angle PID controllers
+ * Ported from TC264 car_competition_2026_car/code/pid.h
+ */
 
-#ifndef _PID_H_
-#define _PID_H_
+#ifndef CODE_PID_H_
+#define CODE_PID_H_
 
-typedef struct
-{
-    float kp;                   // 比例增益
-    float ki;                   // 积分增益
-    float kd;                   // 微分增益
-    float prev_error;           // 上一次误差
-    float intergral;            // 积分项累加
-    float derivative;           // 微分项
-    float output;               // 控制器输出
-    float LimitIntegralMax;     // 积分上限
-    float LimitIntegralMin;     // 积分下限
-    float LimitOutputMax;       // 输出上限
-    float LimitOutputMin;       // 输出下限
-    float IntegralThreshold;    // 积分分离阈值
-    float alpha;                // 微分项一阶低通滤波系数 (0~1)
-} PIDControllerType_t;
+#include "zf_common_headfile.h"
 
-void PID_Reset(PIDControllerType_t *pid);
-void PID_Update(PIDControllerType_t *pid, float target, float current);
+// Incremental PID for motor speed control
+typedef struct {
+    float kp;
+    float ki;
+    float kd;
+    int err;
+    int last_err;
+    int prev_err;
+    int out;
+    int pwm_out;
+} motor_pid;
 
-// 姿态模式用到的 PID 实例声明
-extern PIDControllerType_t RollRatePID, PitchRatePID, YawRatePID;
-extern PIDControllerType_t RollPID, PitchPID, YawPID;
+// Position-type PID for angular rate control
+typedef struct {
+    float kp;
+    float ki;
+    float kd;
+    float err;
+    float last_err;
+    float prev_err;
+    float out;
+    float pwm_out;
+    int16 xianfu;
+} pid1;
 
-#endif
+// Position-type PID for angle/position control
+typedef struct {
+    float kp;
+    float ki;
+    float kd;
+    float err;
+    float last_err;
+    float err_itg;
+    float out;
+    int16 xianfu;
+} pid2;
+
+extern int show_pwm[5];
+extern pid1 angle_speed_pid;
+extern pid2 angle_pid;
+extern pid2 weizhi_err;
+
+extern motor_pid motor_pid_1;
+extern motor_pid motor_pid_2;
+extern motor_pid motor_pid_3;
+extern motor_pid motor_pid_4;
+
+void PID_Init(void);
+void speed_c_1(int target, int encoder_val);
+void speed_c_2(int target, int encoder_val);
+void speed_c_3(int target, int encoder_val);
+void speed_c_4(int target, int encoder_val);
+
+float angle_speed(float target, float r_speed);
+int angle(float target, float r_angle);
+int err_pid(float target, float err);
+
+#endif /* CODE_PID_H_ */
